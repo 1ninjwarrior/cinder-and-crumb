@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cinder &amp; Crumb Bakehouse · Wood-fired bread in Boise (demo site)</title>
+<meta name="description" content="Cinder &amp; Crumb is a fictional wood-fired bakehouse in Boise, Idaho, built as a demo of a one-page local business website: loaves, pastries, coffee, hours and directions.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#14100d">
+<link rel="canonical" href="https://1ninjwarrior.github.io/cinder-and-crumb/">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cinder &amp; Crumb Bakehouse · Bread from the fire">
+<meta property="og:description" content="A demo one-page site for a wood-fired bakehouse in Boise, Idaho.">
+<meta property="og:url" content="https://1ninjwarrior.github.io/cinder-and-crumb/">
+<meta property="og:image" content="https://1ninjwarrior.github.io/cinder-and-crumb/assets/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A glowing wood-fired oven with three loaves on the hearth and the Cinder &amp; Crumb logo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="assets/hero-poster.webp" type="image/webp">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..800,50..100&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Bakery","name":"Cinder & Crumb Bakehouse (demo)","description":"Fictional business used to demonstrate a local bakery website.","telephone":"+1-208-555-0147","address":{"@type":"PostalAddress","addressLocality":"Boise","addressRegion":"ID","addressCountry":"US"},"url":"https://1ninjwarrior.github.io/cinder-and-crumb/","image":"https://1ninjwarrior.github.io/cinder-and-crumb/assets/og.jpg"}
+</script>
+<style>
+:root{
+  --soot:#14100d; --char:#1e1712; --char2:#2a2019; --ember:#ff7a2b; --glow:#ffb35c;
+  --flour:#f4ead9; --flour2:#e6d6bc; --crust:#8a4b24; --ash:#a89886;
+  --display:"Fraunces",Georgia,serif; --body:"Instrument Sans",system-ui,sans-serif;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--soot);color:var(--flour);font:400 1.0625rem/1.65 var(--body);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,svg,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--glow);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1160px,100% - 2.5rem);margin-inline:auto}
+.eyebrow{font:600 .78rem/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--glow)}
+h1,h2,h3{font-family:var(--display);font-variation-settings:"SOFT" 100;font-weight:600;line-height:1.02;letter-spacing:-.01em}
+h2{font-size:clamp(2.2rem,5.5vw,4rem)}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.4rem;border-radius:999px;font:600 1rem/1 var(--body);text-decoration:none;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,color .25s;min-height:48px}
+.btn svg{width:18px;height:18px}
+.btn-fire{background:var(--ember);color:var(--soot)}
+.btn-fire:hover{background:var(--glow);transform:translateY(-2px)}
+.btn-ghost{border:1.5px solid rgba(244,234,217,.45);color:var(--flour)}
+.btn-ghost:hover{border-color:var(--flour);transform:translateY(-2px)}
+
+/* demo ribbon */
+.demo{position:relative;z-index:30;background:var(--glow);color:var(--soot);font:600 .82rem/1.35 var(--body);text-align:center;padding:.55rem 1rem}
+
+/* nav */
+.nav{position:absolute;inset:auto 0 auto 0;z-index:20;padding:1.1rem 0}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;font:600 1.2rem/1 var(--display);font-variation-settings:"SOFT" 100}
+.brand img{width:42px;height:42px}
+.nav ul{display:flex;gap:1.6rem;list-style:none;font-weight:500;font-size:.95rem}
+.nav ul a{text-decoration:none;opacity:.85}
+.nav ul a:hover{opacity:1;color:var(--glow)}
+@media (max-width:760px){.nav ul{display:none}
+}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;isolation:isolate}
+.layer{position:absolute;inset:0;will-change:transform}
+.hero-media{inset:-8% 0 -8% 0}
+.hero-media video,.hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.hero-shade{background:
+  linear-gradient(90deg,rgba(20,16,13,.92) 0%,rgba(20,16,13,.55) 42%,rgba(20,16,13,.1) 75%),
+  linear-gradient(0deg,var(--soot) 0%,rgba(20,16,13,0) 30%);z-index:1}
+.hero-sparks{z-index:2;pointer-events:none}
+.hero-sparks span{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--glow);box-shadow:0 0 12px 3px rgba(255,122,43,.55);opacity:.8}
+.hero-copy{z-index:3;display:flex;align-items:center}
+.hero-copy .wrap{padding-top:4rem}
+.hero h1{font-size:clamp(3.2rem,10vw,7.6rem);max-width:9ch;margin:.9rem 0 1.2rem}
+.hero h1 em{font-style:italic;color:var(--glow);font-weight:500}
+.hero p.lede{max-width:34ch;font-size:clamp(1.05rem,1.8vw,1.25rem);color:var(--flour2)}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.scrollcue{position:absolute;left:50%;bottom:1.6rem;z-index:4;translate:-50% 0;width:26px;height:42px;border:1.5px solid rgba(244,234,217,.5);border-radius:14px}
+.scrollcue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--glow);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+section{position:relative}
+/* about */
+.about{padding:clamp(5rem,12vw,9rem) 0;overflow:hidden}
+.about .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+.about h2 em{font-style:italic;color:var(--ember)}
+.about p{color:var(--flour2);max-width:46ch;margin-top:1.3rem}
+.stage{position:relative;aspect-ratio:4/5;border-radius:var(--r)}
+.stage .layer{display:grid;place-items:center}
+.stage .back{background:radial-gradient(120% 90% at 50% 100%,#5a2a12 0%,var(--char) 60%);border-radius:var(--r);inset:6% 0 0 8%}
+.stage .mid svg{width:82%;margin-top:-14%}
+.stage .front svg{width:42%;position:absolute;left:-4%;bottom:6%}
+@media (max-width:860px){.about .wrap{grid-template-columns:1fr}.stage{max-width:420px;width:100%;margin-inline:auto}}
+
+/* menu */
+.menu{padding:clamp(4rem,10vw,7rem) 0;background:var(--flour);color:var(--soot);border-radius:36px 36px 0 0}
+.menu .eyebrow{color:var(--crust)}
+.menu-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:3rem}
+.menu-head p{max-width:40ch;color:#5b4a3a}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+.card{background:#fffaf1;border:1px solid #e6d6bc;border-radius:var(--r);padding:1.6rem 1.4rem 1.8rem;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.card:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 18px 40px -18px rgba(138,75,36,.45)}
+.card svg{width:64px;height:64px;margin-bottom:1.2rem}
+.card h3{font-size:1.45rem;margin-bottom:.5rem}
+.card p{font-size:.97rem;color:#5b4a3a}
+@media (max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.grid{grid-template-columns:1fr}}
+
+/* reviews */
+.reviews{background:var(--flour);color:var(--soot);padding:0 0 clamp(4rem,10vw,7rem)}
+.reviews .inner{background:var(--char);color:var(--flour);border-radius:28px;padding:clamp(2.2rem,6vw,4.5rem);position:relative;overflow:hidden}
+.reviews .glowball{position:absolute;width:520px;height:520px;right:-160px;top:-200px;border-radius:50%;background:radial-gradient(circle,rgba(255,122,43,.35),transparent 65%);pointer-events:none}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2.4rem;position:relative}
+blockquote{border-top:1.5px solid rgba(255,179,92,.45);padding-top:1.2rem}
+blockquote p{font:500 1.28rem/1.4 var(--display);font-variation-settings:"SOFT" 100}
+blockquote footer{margin-top:.9rem;font-size:.9rem;color:var(--ash)}
+.stars{color:var(--glow);letter-spacing:.15em;font-size:.95rem;margin-bottom:.6rem}
+.note{font-size:.85rem;color:var(--ash);margin-top:1.8rem;position:relative}
+@media (max-width:860px){.quotes{grid-template-columns:1fr}}
+
+/* visit */
+.visit{padding:clamp(5rem,12vw,8rem) 0;overflow:hidden}
+.visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:start}
+.hours{margin-top:1.8rem;border-top:1px solid #3a2e25}
+.hours div{display:flex;justify-content:space-between;padding:.85rem 0;border-bottom:1px solid #3a2e25}
+.hours dt{color:var(--flour2)} .hours dd{font-weight:600}
+.hours .today{color:var(--glow)}
+.mapcard{position:relative;display:block;border-radius:var(--r);overflow:hidden;background:var(--char);text-decoration:none;aspect-ratio:5/4;border:1px solid #3a2e25}
+.mapcard svg{position:absolute;inset:0;width:100%;height:100%}
+.mapcard .pin{position:absolute;right:auto;bottom:auto;height:auto;left:50%;top:46%;translate:-50% -100%;width:52px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5));animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.mapcard .label{position:absolute;left:1.2rem;right:1.2rem;bottom:1.2rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;background:rgba(20,16,13,.85);backdrop-filter:blur(6px);padding:1rem 1.2rem;border-radius:14px}
+.mapcard .label strong{display:block;font:600 1.15rem/1.2 var(--display)}
+.mapcard .label span{color:var(--glow);font-weight:600;white-space:nowrap}
+@media (max-width:860px){.visit .wrap{grid-template-columns:1fr}}
+
+/* footer */
+footer.site{background:var(--char);padding:3.5rem 0 calc(2.5rem + env(safe-area-inset-bottom));border-top:1px solid #3a2e25}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:2rem;justify-content:space-between;align-items:center}
+footer.site .links{display:flex;flex-wrap:wrap;gap:.8rem}
+footer.site small{display:block;width:100%;color:var(--ash);font-size:.82rem;margin-top:.5rem}
+
+/* sticky mobile call bar */
+.callbar{display:none}
+@media (max-width:640px){
+  .callbar{display:flex;position:fixed;z-index:40;left:.75rem;right:.75rem;bottom:calc(.75rem + env(safe-area-inset-bottom));gap:.5rem;padding:.4rem;border-radius:999px;background:rgba(30,23,18,.92);backdrop-filter:blur(10px);border:1px solid #3a2e25;transform:translateY(140%);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+  .callbar.on{transform:none}
+  .callbar .btn{flex:1;justify-content:center;padding:.8rem}
+  footer.site{padding-bottom:6.5rem}
+}
+
+@media (max-width:760px){
+  .hero-shade{background:linear-gradient(0deg,var(--soot) 0%,rgba(20,16,13,.9) 34%,rgba(20,16,13,.62) 64%,rgba(20,16,13,.4) 100%)}
+  .hero-media video{object-position:56% 55%}
+  .hero-copy{align-items:flex-end}.hero-copy .wrap{padding-bottom:5.5rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+  .scrollcue::after,.mapcard .pin{animation:none}
+  .layer{will-change:auto}
+}
+</style>
+</head>
+<body>
+<div class="demo" role="note">Demo website · Cinder &amp; Crumb is a fictional bakery. The reviews, hours and phone number below are sample content.</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Cinder &amp; Crumb, home"><img src="assets/logo.svg" alt="" width="42" height="42">Cinder &amp; Crumb</a>
+    <nav aria-label="Sections"><ul><li><a href="#about">About</a></li><li><a href="#menu">Menu</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#visit">Visit</a></li></ul></nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-label="Introduction">
+  <div class="layer hero-media" data-depth="0.35">
+    <video id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/hero-poster.webp" aria-hidden="true" tabindex="-1">
+      <source data-src-sm="assets/hero-720.mp4" data-src-lg="assets/hero-1080.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="layer hero-shade" aria-hidden="true"></div>
+  <div class="layer hero-sparks" data-depth="0.6" aria-hidden="true"></div>
+  <div class="layer hero-copy" data-depth="-0.15">
+    <div class="wrap">
+      <p class="eyebrow">Wood-fired bakehouse · Boise, Idaho</p>
+      <h1>Bread from the <em>fire.</em></h1>
+      <p class="lede">Naturally leavened loaves, morning pastries and coffee, baked in a brick oven and handed over warm.</p>
+      <div class="cta">
+        <a class="btn btn-fire" href="tel:+12085550147"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call (208) 555-0147</a>
+        <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Boise%2C%20ID" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Get directions</a>
+      </div>
+    </div>
+  </div>
+  <span class="scrollcue" aria-hidden="true"></span>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow">About the bakehouse</p>
+      <h2>Slow dough, <em>quick</em> fire.</h2>
+      <p>Every loaf starts the day before: flour, water, salt and a living starter, given time to rise and develop flavor. In the morning it meets the heat of a wood-fired oven, where the crust blisters and darkens and the crumb stays open and tender.</p>
+      <p>Come in for a loaf to take home, something flaky for the walk to work, or a cup of coffee by the warm side of the room.</p>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="layer back" data-depth="0.12"></div>
+      <div class="layer mid" data-depth="-0.08">
+        <!-- illustrated loaf on a peel -->
+        <svg viewBox="0 0 400 420" fill="none">
+          <rect x="188" y="250" width="24" height="170" rx="10" fill="#6b3a1c"/>
+          <ellipse cx="200" cy="245" rx="170" ry="62" fill="#8a4b24"/>
+          <ellipse cx="200" cy="238" rx="160" ry="54" fill="#a65e2e"/>
+          <path d="M70 214c0-62 58-104 130-104s130 42 130 104c0 16-12 24-26 24H96c-14 0-26-8-26-24z" fill="#c9793d"/>
+          <path d="M80 210c4-50 56-86 120-86s116 36 120 86" stroke="#e7a15d" stroke-width="6" stroke-linecap="round" opacity=".6"/>
+          <path d="M118 196c12-26 30-44 54-52M170 200c12-30 32-50 58-58M226 200c10-24 26-40 46-48" stroke="#f4ead9" stroke-width="9" stroke-linecap="round"/>
+          <path d="M118 196c12-26 30-44 54-52M170 200c12-30 32-50 58-58M226 200c10-24 26-40 46-48" stroke="#e6c28f" stroke-width="3" stroke-linecap="round" transform="translate(4 4)" opacity=".7"/>
+          <g fill="#f4ead9" opacity=".55"><circle cx="96" cy="150" r="3"/><circle cx="300" cy="128" r="2.5"/><circle cx="262" cy="96" r="2"/><circle cx="140" cy="112" r="2"/></g>
+        </svg>
+      </div>
+      <div class="layer front" data-depth="-0.28">
+        <!-- wheat sprig -->
+        <svg viewBox="0 0 120 220" fill="none">
+          <path d="M60 215C58 150 62 90 70 20" stroke="#ffb35c" stroke-width="4" stroke-linecap="round"/>
+          <g fill="#ffb35c">
+            <ellipse cx="54" cy="60" rx="9" ry="20" transform="rotate(-28 54 60)"/><ellipse cx="80" cy="56" rx="9" ry="20" transform="rotate(26 80 56)"/>
+            <ellipse cx="52" cy="98" rx="9" ry="20" transform="rotate(-28 52 98)"/><ellipse cx="78" cy="94" rx="9" ry="20" transform="rotate(26 78 94)"/>
+            <ellipse cx="51" cy="136" rx="9" ry="20" transform="rotate(-28 51 136)"/><ellipse cx="76" cy="132" rx="9" ry="20" transform="rotate(26 76 132)"/>
+            <ellipse cx="71" cy="22" rx="8" ry="18"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="menu-head rv">
+      <div><p class="eyebrow">From the oven</p><h2>What we bake</h2></div>
+      <p>The lineup changes with the day and the season. Ask at the counter for what came out of the oven this morning.</p>
+    </div>
+    <div class="grid">
+      <article class="card rv">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M8 40c0-12 11-20 24-20s24 8 24 20c0 3-2 4-4 4H12c-2 0-4-1-4-4z" fill="#c9793d"/><path d="M20 34l5-7M30 34l5-8M40 34l4-6" stroke="#f4ead9" stroke-width="3" stroke-linecap="round"/></svg>
+        <h3>Country loaves</h3><p>Naturally leavened bread with a dark, crackling crust. Whole loaves and halves.</p>
+      </article>
+      <article class="card rv">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M10 38c6-14 16-20 22-20s16 6 22 20c-6 4-14 6-22 6s-16-2-22-6z" fill="#e0a55e"/><path d="M18 36c4-6 8-10 14-12M32 24c6 2 10 6 14 12M24 40c2-6 5-10 8-12M40 40c-2-6-5-10-8-12" stroke="#8a4b24" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <h3>Morning pastry</h3><p>Laminated and flaky, baked early for the first customers through the door.</p>
+      </article>
+      <article class="card rv">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M14 26h30v14a12 12 0 0 1-12 12h-6a12 12 0 0 1-12-12z" fill="#8a4b24"/><path d="M44 30h4a6 6 0 0 1 0 12h-5" stroke="#8a4b24" stroke-width="4"/><path d="M24 20c-2-3 2-5 0-8M32 20c-2-3 2-5 0-8" stroke="#ff7a2b" stroke-width="2.6" stroke-linecap="round"/></svg>
+        <h3>Coffee &amp; tea</h3><p>Espresso drinks, drip coffee and tea to go with whatever you pick from the case.</p>
+      </article>
+      <article class="card rv">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="10" y="16" width="44" height="38" rx="6" fill="#f4ead9" stroke="#8a4b24" stroke-width="3"/><path d="M10 26h44" stroke="#8a4b24" stroke-width="3"/><path d="M22 10v10M42 10v10" stroke="#8a4b24" stroke-width="3" stroke-linecap="round"/><path d="M24 39l6 6 11-12" stroke="#ff7a2b" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Preorders</h3><p>Call ahead to have loaves set aside for a dinner, a party or the week ahead.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="inner">
+      <div class="glowball" data-depth="0.25" aria-hidden="true"></div>
+      <p class="eyebrow rv">Kind words</p>
+      <h2 class="rv">What people say</h2>
+      <div class="quotes">
+        <blockquote class="rv"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>“The crust shatters and the inside is soft and a little tangy. We stop in every Saturday now.”</p><footer>Sample review</footer></blockquote>
+        <blockquote class="rv"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>“You can smell the wood fire from the sidewalk. Friendly people and the coffee is great too.”</p><footer>Sample review</footer></blockquote>
+        <blockquote class="rv"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>“Ordered three loaves for a dinner party and they were ready right on time, still warm.”</p><footer>Sample review</footer></blockquote>
+      </div>
+      <p class="note">Demo content: on a real site these are quoted word for word from the business's Google reviews.</p>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow">Visit</p>
+      <h2>Come in while it's warm.</h2>
+      <dl class="hours" id="hours" aria-label="Example opening hours">
+        <div data-d="2"><dt>Tuesday</dt><dd>7am – 2pm</dd></div>
+        <div data-d="3"><dt>Wednesday</dt><dd>7am – 2pm</dd></div>
+        <div data-d="4"><dt>Thursday</dt><dd>7am – 2pm</dd></div>
+        <div data-d="5"><dt>Friday</dt><dd>7am – 3pm</dd></div>
+        <div data-d="6"><dt>Saturday</dt><dd>8am – 3pm</dd></div>
+        <div data-d="0"><dt>Sunday</dt><dd>8am – 1pm</dd></div>
+        <div data-d="1"><dt>Monday</dt><dd>Closed</dd></div>
+      </dl>
+      <p class="note">Example hours for this demo.</p>
+    </div>
+    <a class="mapcard rv" href="https://www.google.com/maps/dir/?api=1&amp;destination=Boise%2C%20ID" target="_blank" rel="noopener" aria-label="Get directions to Boise, Idaho in Google Maps">
+      <svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="500" height="400" fill="#1e1712"/>
+        <g stroke="#2f251d" stroke-width="14" fill="none" stroke-linecap="round">
+          <path d="M-20 120h540M-20 260h540M110-20v440M300-20v440M420-20v440"/>
+        </g>
+        <path d="M-20 330C80 300 160 350 260 310S420 240 520 270" stroke="#2b4a52" stroke-width="22" fill="none" opacity=".85"/>
+        <g stroke="#3a2e25" stroke-width="5" fill="none"><path d="M-20 190h540M200-20v440M30-20v440"/></g>
+        <circle cx="250" cy="184" r="70" fill="rgba(255,122,43,.12)"/>
+        <circle cx="250" cy="184" r="34" fill="rgba(255,122,43,.18)"/>
+      </svg>
+      <svg class="pin" viewBox="0 0 52 66" aria-hidden="true"><path d="M26 64S4 40 4 24a22 22 0 0 1 44 0c0 16-22 40-22 40z" fill="#ff7a2b"/><circle cx="26" cy="24" r="9" fill="#14100d"/></svg>
+      <div class="label"><div><strong>Cinder &amp; Crumb</strong><small style="color:var(--ash)">Boise, Idaho</small></div><span>Directions →</span></div>
+    </a>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="42" height="42">Cinder &amp; Crumb</a>
+    <div class="links">
+      <a class="btn btn-fire" href="tel:+12085550147">Call (208) 555-0147</a>
+      <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Boise%2C%20ID" target="_blank" rel="noopener">Boise, ID · Directions</a>
+    </div>
+    <small>Demo site. Cinder &amp; Crumb Bakehouse is fictional; 555-01xx numbers are reserved for fiction and do not connect to a business.</small>
+  </div>
+</footer>
+
+<nav class="callbar" id="callbar" aria-label="Quick actions">
+  <a class="btn btn-fire" href="tel:+12085550147">Call</a>
+  <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Boise%2C%20ID" target="_blank" rel="noopener">Directions</a>
+</nav>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  // hero video: pick size for the screen, pause when off-screen, respect reduced motion
+  const v = document.getElementById('heroVideo');
+  const s = v.querySelector('source');
+  const wide = Math.max(screen.width, screen.height) * (devicePixelRatio || 1) > 1700 && innerWidth > 900;
+  s.src = wide ? s.dataset.srcLg : s.dataset.srcSm;
+  v.load();
+  const play = () => { if (!reduce.matches) v.play().catch(() => {}); };
+  if (reduce.matches) { v.removeAttribute('autoplay'); v.pause(); }
+  new IntersectionObserver(([e]) => e.isIntersecting ? play() : v.pause(), { threshold: 0.05 }).observe(v);
+  reduce.addEventListener('change', () => reduce.matches ? v.pause() : play());
+
+  // floating sparks layer
+  const sp = document.querySelector('.hero-sparks');
+  for (let i = 0; i < 14; i++) {
+    const d = document.createElement('span');
+    d.style.left = (8 + Math.random() * 84) + '%';
+    d.style.top = (10 + Math.random() * 80) + '%';
+    const sc = 0.4 + Math.random() * 0.9;
+    d.style.transform = `scale(${sc})`; d.style.opacity = (0.25 + Math.random() * 0.6).toFixed(2);
+    sp.appendChild(d);
+  }
+
+  // transform-based parallax, 3 depths per scene
+  const layers = [...document.querySelectorAll('[data-depth]')];
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    if (reduce.matches) { layers.forEach(l => l.style.transform = ''); return; }
+    const vh = innerHeight;
+    for (const l of layers) {
+      const host = l.closest('section');
+      const r = host.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > vh + 100) continue;
+      const depth = parseFloat(l.dataset.depth);
+      const offset = host.classList.contains('hero') ? -r.top : (r.top + r.height / 2 - vh / 2) * -1;
+      l.style.transform = `translate3d(0, ${(offset * depth).toFixed(1)}px, 0)`;
+    }
+    callbar.classList.toggle('on', scrollY > vh * 0.6);
+  };
+  const callbar = document.getElementById('callbar');
+  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', req, { passive: true });
+  addEventListener('resize', req);
+  reduce.addEventListener('change', req);
+  update();
+
+  // reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 80 + 'ms'; io.observe(el); });
+
+  // highlight today's hours
+  const today = new Date().getDay();
+  document.querySelector(`#hours [data-d="${today}"]`)?.classList.add('today');
+})();
+</script>
+</body>
+</html>
