@@ -184,6 +184,7 @@ footer.site small{display:block;width:100%;color:var(--ash);font-size:.82rem;mar
 <section class="hero" aria-label="Introduction">
   <div class="layer hero-media" data-depth="0.35">
     <video id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/hero-poster.webp" aria-hidden="true" tabindex="-1">
+      <source data-src-sm="assets/hero-720.webm" data-src-lg="assets/hero-1080.webm" type="video/webm">
       <source data-src-sm="assets/hero-720.mp4" data-src-lg="assets/hero-1080.mp4" type="video/mp4">
     </video>
   </div>
@@ -340,9 +341,8 @@ footer.site small{display:block;width:100%;color:var(--ash);font-size:.82rem;mar
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   // hero video: pick size for the screen, pause when off-screen, respect reduced motion
   const v = document.getElementById('heroVideo');
-  const s = v.querySelector('source');
   const wide = Math.max(screen.width, screen.height) * (devicePixelRatio || 1) > 1700 && innerWidth > 900;
-  s.src = wide ? s.dataset.srcLg : s.dataset.srcSm;
+  v.querySelectorAll('source').forEach(s => s.src = wide ? s.dataset.srcLg : s.dataset.srcSm);
   v.load();
   const play = () => { if (!reduce.matches) v.play().catch(() => {}); };
   if (reduce.matches) { v.removeAttribute('autoplay'); v.pause(); }
